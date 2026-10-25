@@ -37,8 +37,7 @@ function Index() {
       </section>
 
       <Link
-        to={(p.last?.to ?? "/vocabulary/$id") as "/"}
-        params={p.last ? undefined : ({ id: "essentials" } as never)}
+        to={(p.last?.to ?? "/vocabulary/essentials") as "/"}
         className="group relative block overflow-hidden rounded-3xl bg-primary p-6 text-primary-foreground shadow-lift sm:p-8"
       >
         <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-accent/30" />
