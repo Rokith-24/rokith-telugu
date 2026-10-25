@@ -1,10 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { ArrowLeft, Check, RotateCcw } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { collections } from "@/content/vocabulary";
 import { actions, useProgress } from "@/lib/progress";
 import { PageHeader, ReviewNote } from "@/components/AppShell";
-import { cn } from "@/lib/utils";
+import { WordCard } from "@/components/WordCard";
 
 export const Route = createFileRoute("/vocabulary/$id")({
   loader: ({ params }) => {
