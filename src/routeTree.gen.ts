@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GrammarRouteImport } from './routes/grammar'
+import { Route as RevisionRouteImport } from './routes/revision'
+import { Route as SentencesRouteImport } from './routes/sentences'
+import { Route as VocabularyIndexRouteImport } from './routes/vocabulary.index'
+import { Route as VocabularyIdRouteImport } from './routes/vocabulary.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GrammarRoute = GrammarRouteImport.update({
+  id: '/grammar',
+  path: '/grammar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevisionRoute = RevisionRouteImport.update({
+  id: '/revision',
+  path: '/revision',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SentencesRoute = SentencesRouteImport.update({
+  id: '/sentences',
+  path: '/sentences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VocabularyIndexRoute = VocabularyIndexRouteImport.update({
+  id: '/vocabulary/',
+  path: '/vocabulary/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VocabularyIdRoute = VocabularyIdRouteImport.update({
+  id: '/vocabulary/$id',
+  path: '/vocabulary/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/grammar': typeof GrammarRoute
+  '/revision': typeof RevisionRoute
+  '/sentences': typeof SentencesRoute
+  '/vocabulary/$id': typeof VocabularyIdRoute
+  '/vocabulary/': typeof VocabularyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/grammar': typeof GrammarRoute
+  '/revision': typeof RevisionRoute
+  '/sentences': typeof SentencesRoute
+  '/vocabulary/$id': typeof VocabularyIdRoute
+  '/vocabulary': typeof VocabularyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/grammar': typeof GrammarRoute
+  '/revision': typeof RevisionRoute
+  '/sentences': typeof SentencesRoute
+  '/vocabulary/$id': typeof VocabularyIdRoute
+  '/vocabulary/': typeof VocabularyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/grammar'
+    | '/revision'
+    | '/sentences'
+    | '/vocabulary/$id'
+    | '/vocabulary/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/grammar'
+    | '/revision'
+    | '/sentences'
+    | '/vocabulary/$id'
+    | '/vocabulary'
+  id:
+    | '__root__'
+    | '/'
+    | '/grammar'
+    | '/revision'
+    | '/sentences'
+    | '/vocabulary/$id'
+    | '/vocabulary/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GrammarRoute: typeof GrammarRoute
+  RevisionRoute: typeof RevisionRoute
+  SentencesRoute: typeof SentencesRoute
+  VocabularyIdRoute: typeof VocabularyIdRoute
+  VocabularyIndexRoute: typeof VocabularyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/grammar': {
+      id: '/grammar'
+      path: '/grammar'
+      fullPath: '/grammar'
+      preLoaderRoute: typeof GrammarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revision': {
+      id: '/revision'
+      path: '/revision'
+      fullPath: '/revision'
+      preLoaderRoute: typeof RevisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sentences': {
+      id: '/sentences'
+      path: '/sentences'
+      fullPath: '/sentences'
+      preLoaderRoute: typeof SentencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vocabulary/': {
+      id: '/vocabulary/'
+      path: '/vocabulary'
+      fullPath: '/vocabulary/'
+      preLoaderRoute: typeof VocabularyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vocabulary/$id': {
+      id: '/vocabulary/$id'
+      path: '/vocabulary/$id'
+      fullPath: '/vocabulary/$id'
+      preLoaderRoute: typeof VocabularyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GrammarRoute: GrammarRoute,
+  RevisionRoute: RevisionRoute,
+  SentencesRoute: SentencesRoute,
+  VocabularyIdRoute: VocabularyIdRoute,
+  VocabularyIndexRoute: VocabularyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
