@@ -71,7 +71,7 @@ function Revision() {
     );
   }
 
-  const key = queue[idx];
+  const key = queue[idx]!;
   const next = () => setIdx((i) => i + 1);
   return (
     <>

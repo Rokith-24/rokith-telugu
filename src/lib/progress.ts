@@ -19,7 +19,7 @@ const empty: Progress = { words: {}, exercises: {}, review: {}, grammar: [] };
 export function schedule(prev: ReviewEntry | undefined, correct: boolean, now: number): ReviewEntry {
   if (!correct) return { box: 0, due: now };
   const box = Math.min((prev?.box ?? 0) + 1, INTERVALS.length - 1);
-  return { box, due: now + INTERVALS[box] };
+  return { box, due: now + (INTERVALS[box] ?? 0) };
 }
 
 export const dueKeys = (p: Progress, now: number) =>
