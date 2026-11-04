@@ -12,3 +12,4 @@
 ## Architecture
 - Learning content lives in src/content/*.ts as plain data; progress/scheduling logic lives in src/lib/progress.ts (localStorage). Keep them separate so content can grow without touching logic.
 - All exercise types render through src/components/ExerciseCard.tsx; add new exercises as data, not new UI.
+- Course relationships live in src/content/curriculum.ts and reference vocabulary, grammar and exercise IDs; progress guards enforce lesson, checkpoint and final completion independently of page visits.

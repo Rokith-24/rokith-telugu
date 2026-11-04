@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { BookOpen, Home, MessageSquareText, RotateCcw, Shapes } from "lucide-react";
+import { BookOpen, Home, MessageSquareText, RotateCcw, Shapes, Map } from "lucide-react";
 import type { ReactNode } from "react";
 
 const nav = [
   { to: "/", label: "Home", icon: Home },
+  { to: "/roadmap", label: "Learning Roadmap", icon: Map },
   { to: "/vocabulary", label: "Vocabulary", icon: BookOpen },
-  { to: "/sentences", label: "Sentences", icon: MessageSquareText },
+  { to: "/sentences", label: "Sentence Practice", icon: MessageSquareText },
   { to: "/grammar", label: "Grammar", icon: Shapes },
   { to: "/revision", label: "Revision", icon: RotateCcw },
 ] as const;
@@ -15,7 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-screen flex-col gap-8 border-r bg-card/60 px-5 py-8 md:flex">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary font-display text-lg text-primary-foreground">తె</span>
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary font-display text-lg text-primary-foreground">T</span>
           <span className="font-display text-lg font-semibold text-primary">Telugu Notebook</span>
         </Link>
         <nav className="flex flex-col gap-1">
@@ -37,22 +38,22 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <header className="sticky top-0 z-20 flex items-center gap-2.5 border-b bg-background/90 px-4 py-3 backdrop-blur md:hidden">
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-display text-primary-foreground">తె</span>
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary font-display text-primary-foreground">T</span>
         <span className="font-display font-semibold text-primary">Telugu Notebook</span>
       </header>
 
       <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-6 sm:px-8 md:pb-16 md:pt-10">{children}</main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t bg-card/95 backdrop-blur md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t bg-card/95 backdrop-blur md:hidden">
         {nav.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
             to={to}
             activeOptions={{ exact: to === "/" }}
-            className="flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted-foreground data-[status=active]:text-primary"
+            className="flex min-w-0 flex-col items-center gap-1 px-1 py-2.5 text-center text-[10px] font-medium text-muted-foreground data-[status=active]:text-primary"
           >
             <Icon className="h-5 w-5" />
-            {label}
+            {label === "Learning Roadmap" ? "Roadmap" : label === "Sentence Practice" ? "Practice" : label}
           </Link>
         ))}
       </nav>
