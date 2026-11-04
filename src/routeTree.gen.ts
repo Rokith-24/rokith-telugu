@@ -10,15 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as GrammarRouteImport } from './routes/grammar'
 import { Route as RevisionRouteImport } from './routes/revision'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as SentencesRouteImport } from './routes/sentences'
+import { Route as ChaptersIdRouteImport } from './routes/chapters.$id'
+import { Route as LessonsIdRouteImport } from './routes/lessons.$id'
 import { Route as VocabularyIndexRouteImport } from './routes/vocabulary.index'
 import { Route as VocabularyIdRouteImport } from './routes/vocabulary.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssessmentRoute = AssessmentRouteImport.update({
+  id: '/assessment',
+  path: '/assessment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GrammarRoute = GrammarRouteImport.update({
@@ -31,9 +40,24 @@ const RevisionRoute = RevisionRouteImport.update({
   path: '/revision',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SentencesRoute = SentencesRouteImport.update({
   id: '/sentences',
   path: '/sentences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChaptersIdRoute = ChaptersIdRouteImport.update({
+  id: '/chapters/$id',
+  path: '/chapters/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonsIdRoute = LessonsIdRouteImport.update({
+  id: '/lessons/$id',
+  path: '/lessons/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VocabularyIndexRoute = VocabularyIndexRouteImport.update({
@@ -49,26 +73,38 @@ const VocabularyIdRoute = VocabularyIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assessment': typeof AssessmentRoute
   '/grammar': typeof GrammarRoute
   '/revision': typeof RevisionRoute
+  '/roadmap': typeof RoadmapRoute
   '/sentences': typeof SentencesRoute
+  '/chapters/$id': typeof ChaptersIdRoute
+  '/lessons/$id': typeof LessonsIdRoute
   '/vocabulary/$id': typeof VocabularyIdRoute
   '/vocabulary/': typeof VocabularyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assessment': typeof AssessmentRoute
   '/grammar': typeof GrammarRoute
   '/revision': typeof RevisionRoute
+  '/roadmap': typeof RoadmapRoute
   '/sentences': typeof SentencesRoute
+  '/chapters/$id': typeof ChaptersIdRoute
+  '/lessons/$id': typeof LessonsIdRoute
   '/vocabulary/$id': typeof VocabularyIdRoute
   '/vocabulary': typeof VocabularyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assessment': typeof AssessmentRoute
   '/grammar': typeof GrammarRoute
   '/revision': typeof RevisionRoute
+  '/roadmap': typeof RoadmapRoute
   '/sentences': typeof SentencesRoute
+  '/chapters/$id': typeof ChaptersIdRoute
+  '/lessons/$id': typeof LessonsIdRoute
   '/vocabulary/$id': typeof VocabularyIdRoute
   '/vocabulary/': typeof VocabularyIndexRoute
 }
@@ -76,34 +112,50 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/assessment'
     | '/grammar'
     | '/revision'
+    | '/roadmap'
     | '/sentences'
+    | '/chapters/$id'
+    | '/lessons/$id'
     | '/vocabulary/$id'
     | '/vocabulary/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/assessment'
     | '/grammar'
     | '/revision'
+    | '/roadmap'
     | '/sentences'
+    | '/chapters/$id'
+    | '/lessons/$id'
     | '/vocabulary/$id'
     | '/vocabulary'
   id:
     | '__root__'
     | '/'
+    | '/assessment'
     | '/grammar'
     | '/revision'
+    | '/roadmap'
     | '/sentences'
+    | '/chapters/$id'
+    | '/lessons/$id'
     | '/vocabulary/$id'
     | '/vocabulary/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssessmentRoute: typeof AssessmentRoute
   GrammarRoute: typeof GrammarRoute
   RevisionRoute: typeof RevisionRoute
+  RoadmapRoute: typeof RoadmapRoute
   SentencesRoute: typeof SentencesRoute
+  ChaptersIdRoute: typeof ChaptersIdRoute
+  LessonsIdRoute: typeof LessonsIdRoute
   VocabularyIdRoute: typeof VocabularyIdRoute
   VocabularyIndexRoute: typeof VocabularyIndexRoute
 }
@@ -115,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assessment': {
+      id: '/assessment'
+      path: '/assessment'
+      fullPath: '/assessment'
+      preLoaderRoute: typeof AssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/grammar': {
@@ -131,11 +190,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RevisionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sentences': {
       id: '/sentences'
       path: '/sentences'
       fullPath: '/sentences'
       preLoaderRoute: typeof SentencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chapters/$id': {
+      id: '/chapters/$id'
+      path: '/chapters/$id'
+      fullPath: '/chapters/$id'
+      preLoaderRoute: typeof ChaptersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lessons/$id': {
+      id: '/lessons/$id'
+      path: '/lessons/$id'
+      fullPath: '/lessons/$id'
+      preLoaderRoute: typeof LessonsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vocabulary/': {
@@ -157,9 +237,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssessmentRoute: AssessmentRoute,
   GrammarRoute: GrammarRoute,
   RevisionRoute: RevisionRoute,
+  RoadmapRoute: RoadmapRoute,
   SentencesRoute: SentencesRoute,
+  ChaptersIdRoute: ChaptersIdRoute,
+  LessonsIdRoute: LessonsIdRoute,
   VocabularyIdRoute: VocabularyIdRoute,
   VocabularyIndexRoute: VocabularyIndexRoute,
 }

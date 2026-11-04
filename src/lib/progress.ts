@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { chapters, lessons, finalAssessmentIds, type Lesson } from "@/content/curriculum";
 
 export type ReviewEntry = { box: number; due: number };
 export type Progress = {
@@ -6,6 +7,11 @@ export type Progress = {
   exercises: Record<string, { correct: boolean; at: number }>;
   review: Record<string, ReviewEntry>; // keys: "w:<id>" or "e:<id>"
   grammar: string[];
+  activities: string[];
+  completedLessons: string[];
+  completedChapters: string[];
+  currentLesson?: string;
+  levelComplete?: boolean;
   last?: { label: string; to: string };
 };
 
@@ -13,7 +19,20 @@ const KEY = "telugu-progress-v1";
 const DAY = 86_400_000;
 export const INTERVALS = [0, DAY, 3 * DAY, 7 * DAY];
 
-const empty: Progress = { words: {}, exercises: {}, review: {}, grammar: [] };
+const empty: Progress = { words: {}, exercises: {}, review: {}, grammar: [], activities: [], completedLessons: [], completedChapters: [] };
+
+export const lessonAvailable = (p: Progress, lesson: Lesson) => !lesson.prerequisiteId || (p.completedLessons.includes(lesson.prerequisiteId) && (lesson.id === "1" || Number(lesson.id) % 2 === 0 || p.completedChapters.includes(String(Number(lesson.chapterId) - 1))));
+export const introducedWords = (p: Progress) => new Set(lessons.filter(l => p.completedLessons.includes(l.id) || l.id === p.currentLesson || (!p.currentLesson && l.id === "1")).flatMap(l => l.wordIds));
+export const lessonReady = (p: Progress, l: Lesson) => lessonAvailable(p,l) && p.activities.includes(l.id) && l.wordIds.every(id => Boolean(p.words[id])) && l.grammarIds.every(id => p.grammar.includes(id)) && l.exerciseIds.every(id => p.exercises[id]?.correct);
+export const checkpointReady = (p: Progress, id: string) => { const c = chapters.find(c => c.id === id); return Boolean(c && c.lessonIds.every(l => p.completedLessons.includes(l)) && c.checkpointIds.every(e => p.exercises[e]?.correct)); };
+export const finalReady = (p: Progress) => p.completedChapters.length === 6 && finalAssessmentIds.every(id => p.exercises[id]?.correct);
+
+export function confidenceSchedule(prev: ReviewEntry | undefined, confidence: "practice" | "difficult" | "confident", now: number): ReviewEntry {
+  if (confidence === "practice") return {box: 0, due: now};
+  if (confidence === "difficult") return {box: 1, due: now + DAY};
+  const box = prev && prev.box >= 2 ? 3 : 2;
+  return {box, due: now + (box === 3 ? 7 * DAY : 3 * DAY)};
+}
 
 /** Lightweight schedule: correct moves up a box (0d,1d,3d,7d), wrong resets to due now. */
 export function schedule(prev: ReviewEntry | undefined, correct: boolean, now: number): ReviewEntry {
@@ -41,7 +60,7 @@ function load() {
 function set(fn: (p: Progress) => Progress) {
   load();
   state = fn(state);
-  localStorage.setItem(KEY, JSON.stringify(state));
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
   listeners.forEach((l) => l());
 }
 
@@ -54,6 +73,12 @@ export function useProgress() {
 }
 
 export const actions = {
+  startLesson(id: string) { const l = lessons.find(l=>l.id===id); if (!l) return; set(p=>lessonAvailable(p,l) ? {...p,currentLesson:id} : p); },
+  finishActivities(id: string) { set(p=>({...p,activities:[...new Set([...p.activities,id])]})); },
+  completeLesson(id: string) { const l = lessons.find(l=>l.id===id); if (!l) return; set(p=>lessonReady(p,l) ? {...p,completedLessons:[...new Set([...p.completedLessons,id])]} : p); },
+  completeChapter(id: string) { set(p=>checkpointReady(p,id) ? {...p,completedChapters:[...new Set([...p.completedChapters,id])]} : p); },
+  completeLevel() { set(p=>finalReady(p) ? {...p,levelComplete:true} : p); },
+  recall(key: string, confidence: "practice" | "difficult" | "confident") { set(p=>({...p,review:{...p.review,[key]:confidenceSchedule(p.review[key],confidence,Date.now())},words:key.startsWith("w:") ? {...p.words,[key.slice(2)]:confidence === "practice" ? "practice" : "learned"} : p.words})); },
   markWord(id: string, status: "learned" | "practice") {
     set((p) => ({
       ...p,
