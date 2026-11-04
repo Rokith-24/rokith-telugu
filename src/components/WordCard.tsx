@@ -31,12 +31,12 @@ export function WordCard({ word, status }: { word: Word; status: Status }) {
           <div className="min-w-0">
             <p className="telugu text-2xl leading-snug text-primary">{word.te}</p>
             {hidden ? (
-              <button
+              <Button variant="outline"
                 onClick={() => setHidden(false)}
                 className="mt-1 inline-flex items-center gap-1.5 rounded-md bg-secondary px-2.5 py-1 text-sm font-semibold text-secondary-foreground"
               >
                 <Eye className="h-3.5 w-3.5" /> Reveal meaning
-              </button>
+              </Button>
             ) : (
               <p className="mt-0.5 font-medium">{word.en}</p>
             )}
@@ -52,13 +52,13 @@ export function WordCard({ word, status }: { word: Word; status: Status }) {
                 {status === "learned" ? "Learned" : "Practice"}
               </span>
             )}
-            <button
+            <Button variant="outline"
               onClick={() => setHidden((h) => !h)}
               title={hidden ? "Show meaning" : "Hide meaning to test yourself"}
               className="grid h-7 w-7 place-items-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-primary"
             >
               {hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -83,7 +83,7 @@ export function WordCard({ word, status }: { word: Word; status: Status }) {
         )}
 
         <div className="mt-auto flex gap-2 pt-4">
-          <button
+          <Button variant="outline"
             onClick={() => actions.markWord(word.id, "learned")}
             className={cn(
               "flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors",
@@ -91,8 +91,8 @@ export function WordCard({ word, status }: { word: Word; status: Status }) {
             )}
           >
             <Check className="h-3.5 w-3.5" /> Learned
-          </button>
-          <button
+          </Button>
+          <Button variant="outline"
             onClick={() => actions.markWord(word.id, "practice")}
             className={cn(
               "flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors",
@@ -100,7 +100,7 @@ export function WordCard({ word, status }: { word: Word; status: Status }) {
             )}
           >
             <RotateCcw className="h-3.5 w-3.5" /> Needs practice
-          </button>
+          </Button>
         </div>
       </div>
     </article>

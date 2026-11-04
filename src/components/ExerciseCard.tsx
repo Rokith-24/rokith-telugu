@@ -61,7 +61,7 @@ export function ExerciseCard({ exercise: ex, onDone, record = true }: Props) {
       {(ex.kind === "choice" || ex.kind === "fill") && (
         <div className="mt-4 flex flex-wrap gap-2">
           {ex.options.map((o) => (
-            <button
+            <Button variant="outline"
               key={o}
               disabled={done}
               onClick={() => { setPicked([o]); submit(o); }}
@@ -72,7 +72,7 @@ export function ExerciseCard({ exercise: ex, onDone, record = true }: Props) {
               )}
             >
               {o}
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -82,25 +82,25 @@ export function ExerciseCard({ exercise: ex, onDone, record = true }: Props) {
           <div className="mt-4 flex min-h-12 flex-wrap items-center gap-2 rounded-xl border border-dashed bg-muted/50 p-2">
             {picked.length === 0 && <span className="px-2 text-sm text-muted-foreground">Tap words below in order</span>}
             {picked.map((t, i) => (
-              <button key={i} disabled={done} onClick={() => setPicked(picked.filter((_, j) => j !== i))} className="rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground">
+              <Button variant="outline" key={i} disabled={done} onClick={() => setPicked(picked.filter((_, j) => j !== i))} className="rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground">
                 {t}
-              </button>
+              </Button>
             ))}
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {ex.tokens.map((t, i) => {
               const used = picked.filter((p) => p === t).length > ex.tokens.slice(0, i).filter((x) => x === t).length;
               return (
-                <button key={i} disabled={done || used} onClick={() => setPicked([...picked, t])} className="rounded-lg border bg-card px-3 py-1.5 text-sm font-semibold disabled:opacity-30 enabled:hover:bg-secondary">
+                <Button variant="outline" key={i} disabled={done || used} onClick={() => setPicked([...picked, t])} className="rounded-lg border bg-card px-3 py-1.5 text-sm font-semibold disabled:opacity-30 enabled:hover:bg-secondary">
                   {t}
-                </button>
+                </Button>
               );
             })}
           </div>
           {!done && (
-            <button disabled={picked.length !== ex.tokens.length} onClick={() => submit(picked.join(" "))} className="mt-4 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40">
+            <Button variant="outline" disabled={picked.length !== ex.tokens.length} onClick={() => submit(picked.join(" "))} className="mt-4 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40">
               Check
-            </button>
+            </Button>
           )}
         </>
       )}
@@ -123,11 +123,11 @@ export function ExerciseCard({ exercise: ex, onDone, record = true }: Props) {
             {!done && (
               <div className="flex gap-2">
                 {ex.hints && hints < ex.hints.length && (
-                  <button type="button" onClick={() => setHints(hints + 1)} className="flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-medium hover:bg-secondary">
+                  <Button variant="outline" type="button" onClick={() => setHints(hints + 1)} className="flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-medium hover:bg-secondary">
                     <Lightbulb className="h-4 w-4" /> Hint
-                  </button>
+                  </Button>
                 )}
-                <button type="submit" disabled={!text.trim()} className="rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40">Check</button>
+                <Button variant="outline" type="submit" disabled={!text.trim()} className="rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40">Check</Button>
               </div>
             )}
           </div>
@@ -145,9 +145,9 @@ export function ExerciseCard({ exercise: ex, onDone, record = true }: Props) {
             )}
           </div>
           {!result && (
-            <button onClick={retry} className="flex shrink-0 items-center gap-1 rounded-lg bg-card px-3 py-1.5 font-medium hover:bg-muted">
+            <Button variant="outline" onClick={retry} className="flex shrink-0 items-center gap-1 rounded-lg bg-card px-3 py-1.5 font-medium hover:bg-muted">
               <RotateCcw className="h-3.5 w-3.5" /> Try again
-            </button>
+            </Button>
           )}
         </div>
       )}

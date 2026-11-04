@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { BookOpenCheck, ChevronDown } from "lucide-react";
@@ -38,7 +39,7 @@ function Grammar() {
           const isOpen = open === t.id;
           return (
             <article key={t.id} className={cn("overflow-hidden rounded-2xl border bg-card shadow-soft", isOpen && "border-primary/30")}>
-              <button onClick={() => toggle(t.id, t.title)} className="flex w-full items-center gap-4 p-5 text-left">
+              <Button variant="outline" onClick={() => toggle(t.id, t.title)} className="flex w-full items-center gap-4 p-5 text-left">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-butter font-display font-semibold text-primary">{i + 1}</span>
                 <div className="min-w-0 flex-1">
                   <h2 className="font-display text-lg font-semibold text-primary">{t.title}</h2>
@@ -46,7 +47,7 @@ function Grammar() {
                 </div>
                 {p.grammar.includes(t.id) && <BookOpenCheck className="h-4 w-4 shrink-0 text-success" />}
                 <ChevronDown className={cn("h-5 w-5 shrink-0 text-muted-foreground transition-transform", isOpen && "rotate-180")} />
-              </button>
+              </Button>
               {isOpen && (
                 <div className="space-y-5 border-t px-5 pb-6 pt-5">
                   <p className="text-xs text-muted-foreground"><b>Know first:</b> {t.prerequisites.join(", ")}</p>
