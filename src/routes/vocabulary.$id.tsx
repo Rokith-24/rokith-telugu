@@ -14,6 +14,8 @@ export const Route = createFileRoute("/vocabulary/$id")({
   },
   head: ({ loaderData }) => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: `${loaderData?.title ?? "Collection"} — Telugu Notebook` },
       { name: "description", content: loaderData?.description ?? "Telugu vocabulary" },
       { property: "og:title", content: `${loaderData?.title ?? "Collection"} — Telugu Notebook` },
@@ -25,9 +27,10 @@ export const Route = createFileRoute("/vocabulary/$id")({
 
 function CollectionPage() {
   const { id } = Route.useParams();
-  const c = collections.find((x) => x.id === id)!;
+  const c = collections.find((x) => x.id === id);
   const p = useProgress();
-  useEffect(() => actions.setLast(c.title, `/vocabulary/${c.id}`), [c]);
+  useEffect(() => { if(c) actions.setLast(c.title, `/vocabulary/${c.id}`); }, [c]);
+  if (!c) return null;
 
   return (
     <>

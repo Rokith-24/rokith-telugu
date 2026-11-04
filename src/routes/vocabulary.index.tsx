@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/vocabulary/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Vocabulary — Telugu Notebook" },
       { name: "description", content: "Beginner Telugu vocabulary collections in Roman letters." },
       { property: "og:title", content: "Vocabulary — Telugu Notebook" },
@@ -25,7 +27,7 @@ function Vocab() {
         Long vowels are written double — <b>aa</b>, <b>ee</b>, <b>oo</b> — so <i>Paalu</i> (milk) sounds “paa-lu”.
       </PageHeader>
       <div className="grid gap-4 sm:grid-cols-2">
-        {collections.map((c) => {
+        {collections.filter(c=>c.id !== "market").map((c) => {
           const n = c.words.filter((w) => p.words[w.id] === "learned").length;
           return (
             <Link key={c.id} to="/vocabulary/$id" params={{ id: c.id }} className={cn("rounded-3xl p-6 transition-shadow hover:shadow-lift", toneClass[c.tone])}>

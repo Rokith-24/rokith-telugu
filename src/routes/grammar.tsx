@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/grammar")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Grammar & patterns — Telugu Notebook" },
       { name: "description", content: "Short, practical Telugu grammar patterns for beginners." },
       { property: "og:title", content: "Grammar & patterns — Telugu Notebook" },
@@ -37,13 +39,14 @@ function Grammar() {
       <div className="space-y-3">
         {grammarTopics.map((t, i) => {
           const isOpen = open === t.id;
+          const available = t.lessonPrerequisites.every(id => p.completedLessons.includes(id) || p.currentLesson === id || (!p.currentLesson && id === "1"));
           return (
             <article key={t.id} className={cn("overflow-hidden rounded-2xl border bg-card shadow-soft", isOpen && "border-primary/30")}>
-              <Button variant="outline" onClick={() => toggle(t.id, t.title)} className="flex w-full items-center gap-4 p-5 text-left">
+              <Button variant="outline" disabled={!available} onClick={() => toggle(t.id, t.title)} className="flex w-full items-center gap-4 p-5 text-left">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-butter font-display font-semibold text-primary">{i + 1}</span>
                 <div className="min-w-0 flex-1">
                   <h2 className="font-display text-lg font-semibold text-primary">{t.title}</h2>
-                  <p className="text-sm text-muted-foreground">{t.summary}</p>
+                  <p className="text-sm text-muted-foreground">{available ? t.summary : `Study ${t.prerequisites.join(", ")} first`}</p>
                 </div>
                 {p.grammar.includes(t.id) && <BookOpenCheck className="h-4 w-4 shrink-0 text-success" />}
                 <ChevronDown className={cn("h-5 w-5 shrink-0 text-muted-foreground transition-transform", isOpen && "rotate-180")} />
