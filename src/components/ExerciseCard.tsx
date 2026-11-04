@@ -3,6 +3,7 @@ import { Check, Lightbulb, RotateCcw, X } from "lucide-react";
 import type { Exercise } from "@/content/exercises";
 import { actions, normalize } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 type Props = { exercise: Exercise; onDone?: (correct: boolean) => void; record?: boolean };
 
@@ -15,7 +16,7 @@ export function ExerciseCard({ exercise: ex, onDone, record = true }: Props) {
   const submit = (answer: string) => {
     let ok = false;
     if (ex.kind === "choice" || ex.kind === "fill") ok = answer === ex.answer;
-    if (ex.kind === "arrange" || ex.kind === "typed") ok = ex.accepted.includes(normalize(answer));
+    if (ex.kind === "arrange" || ex.kind === "typed") ok = ex.accepted.some(a => normalize(a) === normalize(answer));
     setResult(ok);
     if (record) actions.recordExercise(ex.id, ok);
     onDone?.(ok);
@@ -35,6 +36,7 @@ export function ExerciseCard({ exercise: ex, onDone, record = true }: Props) {
             </span>
           ))}
         </div>
+        <Button variant="secondary" className="mt-4" onClick={() => { if (record) actions.recordExercise(ex.id, true); onDone?.(true); }}>Understood</Button>
       </div>
     );
   }

@@ -3,6 +3,7 @@ import { Check, Eye, EyeOff, Lightbulb, Quote, RotateCcw } from "lucide-react";
 import type { Word } from "@/content/vocabulary";
 import { actions } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 type Status = "learned" | "practice" | undefined;
 
@@ -61,6 +62,9 @@ export function WordCard({ word, status }: { word: Word; status: Status }) {
           </div>
         </div>
 
+        <p className="mt-3 text-xs text-muted-foreground">Pronunciation · <span className="font-semibold text-primary">{word.pronunciation}</span></p>
+        <p className="mt-1 text-[11px] text-muted-foreground">Approximate syllables, not exact English sounds.</p>
+        <p className="mt-1 text-[11px] text-muted-foreground">Recording not yet available · Needs speaker review</p>
         {word.note && (
           <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
             <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
