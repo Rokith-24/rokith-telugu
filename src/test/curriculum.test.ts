@@ -1,0 +1,21 @@
+import { describe, it, expect } from "vitest";
+import { chapters, lessons, finalAssessmentIds } from "@/content/curriculum";
+import { allWords } from "@/content/vocabulary";
+import { allExercises, exerciseById } from "@/content/exercises";
+import { grammarTopics } from "@/content/grammar";
+import { lessonAvailable, lessonReady, checkpointReady, finalReady, confidenceSchedule, type Progress } from "@/lib/progress";
+const empty = (): Progress => ({words:{},exercises:{},review:{},grammar:[],activities:[],completedLessons:[],completedChapters:[]});
+describe("Level 1 course requirements",()=>{
+  it("contains six chapters and twelve lessons, no later levels",()=>{expect(chapters).toHaveLength(6);expect(lessons).toHaveLength(12);expect(chapters.flatMap(c=>c.lessonIds)).toEqual(lessons.map(l=>l.id));});
+  it("contains exactly five grammar topics and eight sentence stages",()=>{expect(grammarTopics).toHaveLength(5);expect(new Set(allExercises.map(e=>e.stage)).size).toBe(8);});
+  it("resolves every vocabulary, grammar and exercise reference",()=>{for(const l of lessons){for(const id of l.wordIds)expect(allWords.some(w=>w.id===id)).toBe(true);for(const id of l.grammarIds)expect(grammarTopics.some(g=>g.id===id)).toBe(true);for(const id of l.exerciseIds)expect(exerciseById(id)?.lessonId).toBe(l.id);}for(const c of chapters)for(const id of c.checkpointIds)expect(exerciseById(id)).toBeDefined();for(const id of finalAssessmentIds)expect(exerciseById(id)).toBeDefined();});
+  it("does not complete a lesson just by opening it",()=>{const p=empty();p.currentLesson="1";const l=lessons[0];if(!l)throw Error("Missing lesson");expect(lessonReady(p,l)).toBe(false);});
+  it("requires words, grammar, studied activities and successful exercises",()=>{const p=empty(),l=lessons[0];if(!l)throw Error("Missing lesson");p.activities=[l.id];p.grammar=[...l.grammarIds];l.wordIds.forEach(id=>p.words[id]="learned");l.exerciseIds.forEach(id=>p.exercises[id]={correct:true,at:0});expect(lessonReady(p,l)).toBe(true);const id=l.exerciseIds[0];if(!id)throw Error("No exercise");p.exercises[id]={correct:false,at:0};expect(lessonReady(p,l)).toBe(false);});
+  it("locks chapter two until chapter one checkpoint passes",()=>{const p=empty(),l=lessons[2];if(!l)throw Error("Missing lesson");p.completedLessons=["1","2"];expect(lessonAvailable(p,l)).toBe(false);p.completedChapters=["1"];expect(lessonAvailable(p,l)).toBe(true);});
+  it("requires both chapter lessons and checkpoint answers",()=>{const p=empty(),c=chapters[0];if(!c)throw Error("Missing chapter");p.completedLessons=[...c.lessonIds];expect(checkpointReady(p,c.id)).toBe(false);c.checkpointIds.forEach(id=>p.exercises[id]={correct:true,at:0});expect(checkpointReady(p,c.id)).toBe(true);});
+  it("requires all six chapters and every final assessment answer",()=>{const p=empty();p.completedChapters=chapters.map(c=>c.id);expect(finalReady(p)).toBe(false);finalAssessmentIds.forEach(id=>p.exercises[id]={correct:true,at:0});expect(finalReady(p)).toBe(true);});
+  it("schedules incorrect recall immediately",()=>expect(confidenceSchedule({box:3,due:0},"practice",100).due).toBe(100));
+  it("schedules difficult recall the following day",()=>expect(confidenceSchedule(undefined,"difficult",100).due).toBe(100+86400000));
+  it("schedules confident recall after three days",()=>expect(confidenceSchedule(undefined,"confident",100).due).toBe(100+3*86400000));
+  it("extends repeated confident recall to seven days",()=>expect(confidenceSchedule({box:2,due:0},"confident",100).due).toBe(100+7*86400000));
+});
