@@ -1,6 +1,6 @@
 # Level 1 course
-- [ ] Prepare and validate curriculum, vocabulary, grammar and exercise prerequisites.
-- [ ] Build roadmap, chapter navigation and twelve complete lesson flows.
-- [ ] Connect sentence practice, checkpoints, final assessment and persisted completion.
-- [ ] Improve vocabulary pronunciation and active-recall revision.
-- [ ] Verify all lessons, assessments, refresh persistence and mobile layouts.
+- [x] Prepare and validate curriculum, vocabulary, grammar and exercise prerequisites.
+- [x] Build roadmap, chapter navigation and twelve complete lesson flows.
+- [x] Connect sentence practice, checkpoints, final assessment and persisted completion.
+- [x] Improve vocabulary pronunciation and active-recall revision.
+- [x] Verify all lessons, assessments, refresh persistence and mobile layouts.

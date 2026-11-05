@@ -66,7 +66,7 @@ export function ExerciseCard({ exercise: ex, onDone, record = true }: Props) {
               disabled={done}
               onClick={() => { setPicked([o]); submit(o); }}
               className={cn(
-                "rounded-xl border px-4 py-2 text-sm font-semibold transition-colors enabled:hover:border-primary enabled:hover:bg-secondary",
+                "h-auto max-w-full whitespace-normal rounded-xl border px-4 py-2 text-left text-sm font-semibold transition-colors enabled:hover:border-primary enabled:hover:bg-secondary",
                 done && o === ex.answer && "border-success bg-success-soft text-success",
                 done && picked[0] === o && o !== ex.answer && "border-destructive bg-destructive-soft text-destructive",
               )}
@@ -135,7 +135,7 @@ export function ExerciseCard({ exercise: ex, onDone, record = true }: Props) {
       )}
 
       {done && (
-        <div className={cn("mt-4 flex items-start gap-3 rounded-xl p-3 text-sm", result ? "bg-success-soft" : "bg-destructive-soft")}>
+        <div className={cn("mt-4 flex flex-wrap items-start gap-3 rounded-xl p-3 text-sm", result ? "bg-success-soft" : "bg-destructive-soft")}>
           {result ? <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" /> : <X className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />}
           <div className="min-w-0 flex-1">
             <p className={cn("font-semibold", result ? "text-success" : "text-destructive")}>{result ? "Correct!" : "Not quite."}</p>
